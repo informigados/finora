@@ -22,7 +22,7 @@ from services.auth_service import is_strong_password, is_valid_email
 
 
 DEFAULT_PROFILE_IMAGE = 'default_profile.svg'
-ALLOWED_IMAGE_FORMATS = {'png', 'jpeg', 'jpg', 'gif'}
+ALLOWED_IMAGE_FORMATS = ('PNG', 'JPEG', 'GIF')
 VALID_SESSION_TIMEOUT_OPTIONS = {0, 1, 2, 3, 4, 5, 10, 15, 30, 60}
 DELETE_CONFIRMATION_TOKEN = 'EXCLUIR'  # nosec B105
 SUPPORT_EMAIL = 'contato@informigados.com.br'
@@ -241,11 +241,10 @@ def uploaded_file_size(file_storage):
 def is_valid_image(file_stream):
     try:
         current_pos = file_stream.tell()
-        img = Image.open(file_stream)
-        img.verify()
-        image_format = (img.format or '').lower()
+        with Image.open(file_stream, formats=ALLOWED_IMAGE_FORMATS) as img:
+            img.verify()
         file_stream.seek(current_pos)
-        return image_format in ALLOWED_IMAGE_FORMATS
+        return True
     except Exception:
         return False
 

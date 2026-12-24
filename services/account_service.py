@@ -349,13 +349,16 @@ def _read_ofx_rows(uploaded_file: FileStorage) -> list[dict[str, Any]]:
     if not text:
         raise AccountValidationError(_('Não foi possível ler o arquivo OFX.'))
 
-    blocks = re.findall(
-        r'<STMTTRN>(.*?)(?=<STMTTRN>|</BANKTRANLIST>|</STMTTRN>)',
-        text,
-        flags=re.IGNORECASE | re.DOTALL,
-    )
+    # OFX 1.x statements can start the next transaction without closing the current one.
+    # Scan only fixed delimiters so the work stays proportional to the input size.
+    block_start = None
     rows = []
-    for block in blocks:
+    for delimiter in re.finditer(r'</?STMTTRN>|</BANKTRANLIST>', text, flags=re.IGNORECASE):
+        previous_start = block_start
+        block_start = delimiter.end() if delimiter.group()[1] != '/' else None
+        if previous_start is None:
+            continue
+        block = text[previous_start:delimiter.start()]
         amount_text = _ofx_tag(block, 'TRNAMT')
         date_text = _ofx_tag(block, 'DTPOSTED')
         if not amount_text or not date_text:

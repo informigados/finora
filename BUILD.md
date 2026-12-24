@@ -29,7 +29,7 @@ Release version is centralized in the `VERSION` file at project root.
 Example:
 
 ```text
-1.4.7
+1.4.8
 ```
 
 Before generating a release, update this file to the target version.
@@ -105,7 +105,7 @@ Expected output:
 If you already generated `dist\Finora`, you can compile manually:
 
 ```powershell
-"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=1.4.7 finora_installer.iss
+"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=1.4.8 finora_installer.iss
 ```
 
 ## 7. Database Migration Requirement
@@ -140,7 +140,7 @@ The migration chain is also expected to bootstrap a fresh local SQLite database 
 17. Recalculate the installer SHA-256 and confirm it matches `SHA256SUMS.txt`
 18. Install and uninstall in a clean Windows user profile; confirm user data is preserved unless explicitly removed
 
-The audit exception for [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) covers Pillow ImageMath integer division and modulo. Finora uses Pillow for avatar processing and icon generation. Those features and runtime dependencies do not call the affected operations. Remove the exception after pinning a patched Pillow release.
+The audit exception for [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) covers Pillow ImageMath integer division and modulo. Finora validates uploads with the PNG, JPEG, and GIF decoders and uses Pillow to build application icons. These paths do not reach the affected operations. Remove the exception after pinning a patched Pillow release.
 
 ## 9. Rollback Checklist
 
@@ -166,4 +166,4 @@ If a release must be rolled back, use this sequence:
 
 ## 11. Automated Windows Release
 
-The `Windows Release` workflow runs when a `v*` tag is pushed. The tag must match `VERSION` exactly (for example, `v1.4.7`). The workflow reruns lint, security auditing, tests, builds the installer, generates a GitHub artifact attestation, and publishes the GitHub Release with SHA-256 verification material.
+The `Windows Release` workflow runs when a `v*` tag is pushed. The tag must match `VERSION` exactly (for example, `v1.4.8`). The workflow reruns lint, security auditing, tests, builds the installer, generates a GitHub artifact attestation, and publishes the GitHub Release with SHA-256 verification material.

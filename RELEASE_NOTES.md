@@ -1,9 +1,7 @@
-## Finora 1.4.7
+## Finora 1.4.8
 
-- Removed the project support section from the About page, including its payment links, text, and QR codes.
-- Improved English labels for financial categories, navigation, and entry search.
-- Widened the monthly dashboard on large screens so more of the entries table fits beside the charts.
-- Added an English dashboard preview with fictional data to the README.
+- Fixed inefficient transaction scanning during OFX imports while preserving support for legacy statements.
+- Restricted profile-image decoding to the supported PNG, JPEG, and GIF formats.
 
 ### Upgrade Notes
 

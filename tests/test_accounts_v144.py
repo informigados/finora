@@ -4,7 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-from werkzeug.datastructures import MultiDict
+from werkzeug.datastructures import FileStorage, MultiDict
 
 from database.db import db
 from models.account import AccountTransfer, BankImportProfile, BankTransaction, FinancialAccount
@@ -12,6 +12,7 @@ from models.finance import Finance
 from models.user import User
 from services.account_service import (
     AccountValidationError,
+    _read_ofx_rows,
     create_transfer,
     get_account_summaries,
     parse_decimal,
@@ -19,6 +20,24 @@ from services.account_service import (
     validate_import_profile_payload,
 )
 from services.calculations import get_monthly_stats
+
+
+def test_read_ofx_rows_supports_legacy_unclosed_and_mixed_case_tags():
+    statement = io.BytesIO(b'''<BANKTRANLIST>
+<stmttrn><dtposted>20260720<trnamt>250.00<fitid>credit-1<name>Client payment
+<STMTTRN><DTPOSTED>invalid<TRNAMT>100.00</STMTTRN>
+<STMTTRN><DTPOSTED>20260721<TRNAMT>-45.90<FITID>debit-1<MEMO>Groceries
+</banktranlist>''')
+
+    rows = _read_ofx_rows(FileStorage(stream=statement, filename='statement.ofx'))
+
+    assert rows == [
+        {'date': date(2026, 7, 20), 'amount': Decimal('250.00'),
+         'description': 'Client payment', 'reference': 'credit-1'},
+        {'date': date(2026, 7, 21), 'amount': Decimal('-45.90'),
+         'description': 'Groceries', 'reference': 'debit-1'},
+    ]
+    assert statement.tell() == 0
 
 
 def _user(app, username='testuser'):

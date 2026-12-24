@@ -143,6 +143,11 @@ def test_profile_service_file_helpers(tmp_path):
     invalid_buffer = io.BytesIO(b'not-an-image')
     assert profile_service.is_valid_image(invalid_buffer) is False
 
+    tiff_buffer = io.BytesIO()
+    Image.new('RGB', (2, 2), color='white').save(tiff_buffer, format='TIFF')
+    tiff_buffer.seek(0)
+    assert profile_service.is_valid_image(tiff_buffer) is False
+
     custom_dir = tmp_path / 'static' / 'profile_pics'
     custom_dir.mkdir(parents=True, exist_ok=True)
     custom_file = custom_dir / 'custom.png'

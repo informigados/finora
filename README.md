@@ -9,7 +9,7 @@ Finora is a local-first personal finance app built with Flask. It tracks income,
 [![CI](https://github.com/informigados/finora/actions/workflows/ci.yml/badge.svg)](https://github.com/informigados/finora/actions/workflows/ci.yml)
 [![DeepWiki](docs/assets/deepwiki.svg)](https://deepwiki.com/informigados/finora)
 
-Current stable version: `1.4.7`
+Current stable version: `1.4.8`
 
 ## Dashboard
 
@@ -109,7 +109,7 @@ Optional update and mail settings:
 
 ```ini
 # App metadata
-APP_VERSION=1.4.7
+APP_VERSION=1.4.8
 APP_BASE_URL=http://127.0.0.1:5000
 
 # Automatic update
@@ -392,6 +392,11 @@ Or:
 - Removed the project support section from the About page.
 - Improved English dashboard labels and made room for the entry actions on wide screens.
 - Added an English dashboard preview with sample data to this README.
+
+### 2026-12-24 (1.4.8)
+
+- Made OFX transaction scanning linear while retaining compatibility with legacy statements.
+- Restricted profile-image decoding to PNG, JPEG, and GIF.
 
 ## 👥 Authors
 
