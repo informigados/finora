@@ -9,7 +9,11 @@ Finora is a local-first personal finance app built with Flask. It tracks income,
 [![CI](https://github.com/informigados/finora/actions/workflows/ci.yml/badge.svg)](https://github.com/informigados/finora/actions/workflows/ci.yml)
 [![DeepWiki](docs/assets/deepwiki.svg)](https://deepwiki.com/informigados/finora)
 
-Current stable version: `1.4.6`
+Current stable version: `1.4.7`
+
+## Dashboard
+
+![Finora monthly dashboard in English with fictional income and expenses](docs/assets/dashboard-en.png)
 
 ## 🧱 Tech Stack
 
@@ -105,7 +109,7 @@ Optional update and mail settings:
 
 ```ini
 # App metadata
-APP_VERSION=1.4.6
+APP_VERSION=1.4.7
 APP_BASE_URL=http://127.0.0.1:5000
 
 # Automatic update
@@ -371,8 +375,7 @@ Or:
 - Made automatic updates resilient to intermittent GitHub, SSL handshake, and read timeouts with separate download limits, controlled retries, and progressive backoff.
 - Downloads are now written to a temporary partial file and moved atomically only after completion; previously verified installers are reused safely through SHA-256 validation.
 - Replaced raw SSL diagnostics with clear, actionable connection guidance and corrected loading-state recovery around confirmed update actions.
-- Added a polished donation area to the About page with secure PayPal access, copyable PIX key, accessible feedback, recipient transparency, and visually normalized QR Codes.
-- Added regression coverage for transient timeouts, retry exhaustion, atomic installer downloads, partial-file cleanup, and donation security/accessibility contracts.
+- Added regression coverage for transient timeouts, retry exhaustion, atomic installer downloads, and partial-file cleanup.
 
 ### 2026-11-03 (1.4.6)
 
@@ -383,6 +386,12 @@ Or:
 - Fitted PDF tables within page margins and bundled licensed Unicode fonts for offline financial reports.
 - Added controlled responses for invalid dashboard/export periods and updated dependencies flagged by security auditing.
 - Expanded regression coverage for validation, imports, reconciliation, period boundaries, and Unicode PDF exports.
+
+### 2026-12-24 (1.4.7)
+
+- Removed the project support section from the About page.
+- Improved English dashboard labels and made room for the entry actions on wide screens.
+- Added an English dashboard preview with sample data to this README.
 
 ## 👥 Authors
 

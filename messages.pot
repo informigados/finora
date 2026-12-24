@@ -1321,104 +1321,27 @@ msgid ""
 "versão."
 msgstr ""
 
-#: templates/about.html:122
-msgid "Apoie o projeto"
-msgstr ""
-
-#: templates/about.html:123
-msgid "Ajude o Finora a continuar evoluindo"
-msgstr ""
-
-#: templates/about.html:124
-msgid ""
-"Sua contribuição apoia a manutenção, a infraestrutura e o desenvolvimento"
-" de novos recursos. Escolha a forma mais conveniente para você."
-msgstr ""
-
-#: templates/about.html:132
-msgid "Internacional"
-msgstr ""
-
-#: templates/about.html:134
-msgid ""
-"Doe com sua conta PayPal ou cartão. A contribuição será destinada ao "
-"autor Alex Brito."
-msgstr ""
-
-#: templates/about.html:136
-msgid "Doar com PayPal"
-msgstr ""
-
-#: templates/about.html:138
-msgid "Beneficiário: Alex Henrique Pereira Brito"
-msgstr ""
-
-#: templates/about.html:142
-msgid "QR Code para doação via PayPal"
-msgstr ""
-
-#: templates/about.html:144 templates/about.html:168
-msgid "Aponte a câmera para doar"
-msgstr ""
-
-#: templates/about.html:152
-msgid "Brasil"
-msgstr ""
-
-#: templates/about.html:154
-msgid ""
-"Faça uma transferência instantânea para a conta empresarial da "
-"INformigados no Nubank."
-msgstr ""
-
-#: templates/about.html:155
-msgid "Chave PIX"
-msgstr ""
-
-#: templates/about.html:157
-msgid "Copiar chave PIX"
-msgstr ""
-
-#: templates/about.html:157
-msgid "Chave copiada!"
-msgstr ""
-
-#: templates/about.html:158 templates/about.html:239
 #: templates/auth/profile.html:279 templates/auth/profile.html:866
 #: templates/auth/register_success.html:21
 #: templates/auth/register_success.html:57
 msgid "Copiar"
 msgstr ""
 
-#: templates/about.html:161
-msgid "Beneficiário: INformigados"
-msgstr ""
-
-#: templates/about.html:166
-msgid "QR Code para doação via PIX"
-msgstr ""
-
-#: templates/about.html:174
-msgid ""
-"Doações são voluntárias e não alteram o acesso gratuito aos recursos do "
-"Finora."
-msgstr ""
-
-#: templates/about.html:178
+#: templates/about.html:119
 msgid "Autores"
 msgstr ""
 
-#: templates/about.html:202
+#: templates/about.html:143
 msgid "Espaço para colaboradores"
 msgstr ""
 
-#: templates/about.html:203
+#: templates/about.html:144
 msgid ""
 "Contribuições futuras poderão ser destacadas aqui com créditos e "
 "histórico de participação."
 msgstr ""
 
-#: templates/about.html:206
+#: templates/about.html:147
 msgid "Ver repositório"
 msgstr ""
 
@@ -3290,3 +3213,82 @@ msgstr ""
 msgid "Este link expira em 1 hora por segurança."
 msgstr ""
 
+#. Top-level financial category from services/catalogs.py.
+msgid "Trabalho"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Rendimentos"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Aluguéis"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Vendas"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Outros"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Moradia"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Utilidades"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Internet/Comunicação"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Alimentação"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Transporte"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Saúde"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Educação"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Lazer"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Compras/Consumo"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Financeiro"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Empréstimos/Financiamentos"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Impostos/Tributos"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Seguros"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Investimentos"
+msgstr ""
+
+#. Top-level financial category from services/catalogs.py.
+msgid "Pessoal/Família"
+msgstr ""

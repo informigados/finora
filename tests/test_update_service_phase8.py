@@ -362,17 +362,19 @@ def test_desktop_download_retries_atomically_and_clears_partial_file(app, tmp_pa
     assert not os.path.exists(f'{package_path}.part')
 
 
-def test_about_page_exposes_accessible_donation_options(client):
+@pytest.mark.parametrize(('locale', 'html_language'), [('pt', 'pt-BR'), ('en', 'en'), ('es', 'es')])
+def test_about_page_excludes_project_support(client, locale, html_language):
+    with client.session_transaction() as session:
+        session['lang'] = locale
+
     response = client.get('/about')
-    html = response.get_data(as_text=True)
 
     assert response.status_code == 200
-    assert 'H5Y4PRPVHWQ6L' in html
-    assert 'pix@informigados.com.br' in html
-    assert 'rel="noopener noreferrer external"' in html
-    assert 'images/donations/paypal-qr.png' in html
-    assert 'images/donations/pix-nubank-qr.png' in html
-    assert 'aria-live="polite"' in html
+    assert f'<html lang="{html_language}">' in response.text
+    assert 'donationTitle' not in response.text
+    assert 'images/donations/' not in response.text
+    assert 'paypal.com/donate' not in response.text
+    assert 'images/authors/' in response.text
 
 
 def test_run_database_upgrade_uses_sanitized_environment(app, monkeypatch, tmp_path):

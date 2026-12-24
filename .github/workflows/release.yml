@@ -44,7 +44,8 @@ jobs:
           }
           ruff check .
           bandit -q -r app.py desktop.py config.py database models routes services extensions.py
-          pip-audit -r requirements-dev.txt
+          # Finora and its runtime dependencies do not call the affected Pillow ImageMath operations.
+          pip-audit -r requirements-dev.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
           python -m pytest tests -q --cov=app --cov=config --cov=database --cov=extensions --cov=models --cov=routes --cov=services --cov-fail-under=90
 
       - name: Build installer
